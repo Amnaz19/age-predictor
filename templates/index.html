@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Age Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script>
+        let startTime;
+
+        function startTyping() {
+            startTime = new Date();
+        }
+
+        function beforeSubmit() {
+            const endTime = new Date();
+            const text = document.querySelector("textarea").value.trim();
+            const words = text.split(/\s+/).length;
+            const minutes = (endTime - startTime) / 60000;
+            const wpm = Math.round(words / minutes);
+            document.querySelector("#speed").value = wpm;
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Predict Your Age Group</h1>
+        <form method="POST" onsubmit="beforeSubmit()">
+            <textarea name="text" rows="6" cols="50" placeholder="Type something..." onfocus="startTyping()"></textarea>
+            <input type="hidden" id="speed" name="speed">
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if result %}
+            <div class="result">
+                <p><strong>Predicted Age Group:</strong> {{ result }}</p>
+                <p><strong>Typing Speed:</strong> {{ speed }} WPM</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
